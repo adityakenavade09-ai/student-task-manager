@@ -1,75 +1,40 @@
+<div class="container-fluid">
 
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <div class="container-fluid">
+    <!-- Website Name -->
+    <a class="navbar-brand fw-bold" href="/">
+        Student Task Manager
+    </a>
 
-        <a class="navbar-brand" href="/">
-            Student Task Manager
+    <!-- Navigation Links -->
+    <div class="navbar-nav flex-row flex-wrap align-items-center">
+
+        <a class="nav-link px-2" href="/">Dashboard</a>
+
+        <a class="nav-link px-2" href="/student">Students</a>
+
+        <a class="nav-link px-2" href="/add_student">Add Student</a>
+
+        <a class="nav-link px-2" href="/attendance">Attendance</a>
+
+        <a class="nav-link px-2" href="/attendance_report">Attendance Report</a>
+
+        <a class="nav-link px-2" href="/attendance_summary">Attendance Summary</a>
+
+        <a class="nav-link px-2" href="/tasks">Tasks</a>
+
+        <a class="nav-link px-2" href="/add_task">Add Task</a>
+
+        <a class="nav-link px-2" href="/assign_task">Assign Task</a>
+
+        <a class="nav-link px-2" href="/student_tasks">Student Task Report</a>
+
+        <a class="nav-link px-2" href="/performance_report">Performance Report</a>
+
+        <!-- Logout Button -->
+        <a class="btn btn-danger btn-sm ms-2" href="{{ url_for('logout') }}">
+            Logout
         </a>
 
-        <div class="navbar-nav">
-
-            {% if session.get('users_id') %}
-
-                <a class="nav-link" href="/">Dashboard</a>
-
-                <a class="nav-link" href="/student">Students</a>
-
-                <a class="nav-link" href="/add_student">Add Students</a>
-
-                <a class="nav-link" href="{{ url_for('attendance') }}">
-                    Mark Attendance
-                </a>
-
-                <a class="nav-link" href="{{ url_for('attendance_report') }}">
-                    Attendance Report
-                </a>
-
-                <a class="nav-link" href="{{ url_for('attendance_summary') }}">
-                    Attendance Summary
-                </a>
-
-                <a class="nav-link" href="{{ url_for('tasks') }}">Tasks</a>
-
-                <a class="nav-link" href="{{ url_for('add_task') }}">
-                    Add Task
-                </a>
-
-                <a class="nav-link" href="{{ url_for('assign_task') }}">
-                    Assign Tasks
-                </a>
-
-                <a class="nav-link" href="{{ url_for('student_tasks') }}">
-                    Student Task Report
-                </a>
-
-                <a class="nav-link" href="/performance_report">
-                    Performance Report
-                </a>
-
-                <a class="nav-link" href="/edit_student">
-                    Edit Student
-                </a>
-
-                <a class="nav-link" href="/delete_student">
-                    Delete Student
-                </a>
-
-                <!-- Logout Button -->
-                <a class="nav-link text-danger fw-bold"
-                   href="{{ url_for('logout') }}">
-                    Logout
-                </a>
-
-            {% else %}
-
-                <!-- Login Button -->
-                <a class="nav-link text-primary fw-bold"
-                   href="{{ url_for('login') }}">
-                    Login
-                </a>
-
-            {% endif %}
-
-        </div>
     </div>
-</nav>
+
+</div>

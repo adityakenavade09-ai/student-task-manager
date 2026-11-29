@@ -37,10 +37,10 @@ def login():
             session['full_name'] = user['full_name']
 
             # if user present in session redirect to Dashboard
-            return redirect(url_for('home'))
+            return redirect('/')
         else:
-            error_message = "Invalid username or password. Please try again."
-            return render_template('login.html', error_message=error_message)
+            return render_template('login.html',
+            error='Invalid username or password. Please try again.')
 
     return render_template('login.html')
 
@@ -49,7 +49,7 @@ def login():
 def logout():  
 
     session.clear()  # Clear the session data
-    return redirect(url_for('login'))  # Redirect to the login page
+    return redirect('/login')  # Redirect to the login page
     
 # --------------------------------------------------
 # HOME / DASHBOARD
