@@ -204,3 +204,5 @@ INSERT INTO users
 )
 VALUES
 ('Aditya', 'Aditya@09', 'Aditya Kenavade');
+
+show tables;
