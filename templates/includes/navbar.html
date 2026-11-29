@@ -1,0 +1,59 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+        Student Task Manager
+    </a>
+    
+    <div class="navbar-nav">
+        
+        <a class="nav-link" href="/">
+            Dashboard
+        </a>
+
+        <a class="nav-link" href="/student">
+            Students
+        </a>
+
+        <a class="nav-link" href="/add_student">
+            Add Students
+          </a>
+
+        <a href="{{ url_for('attendance') }}">
+        Mark Attendance
+        </a>
+
+        <a href="{{ url_for('attendance_report') }}">
+        Attendance Report
+        </a>
+
+        <a class="nav-link" href="{{ url_for('attendance_summary') }}">
+            Attendance summary
+        </a>
+
+        <a href="{{ url_for('tasks') }}">Tasks</a>
+
+        <a href="{{ url_for('add_task') }}">Add Task</a>
+
+        <a class="nav-link" href="{{ url_for('assign_task') }}">
+            Assign Tasks
+        </a>
+
+        <a href="{{ url_for('student_tasks') }}">
+            Student Task Report
+        </a>
+        <a class="nav-link" href="/performance_report">
+            Performance report
+        </a>
+
+        <a class="nav-link" href="/edit_student">
+            Edit Student
+        </a>
+
+        <a class="nav-link" href="/delete_student">
+            Delete Student
+        </a>
+
+    </div>
+  </div>
+</nav>

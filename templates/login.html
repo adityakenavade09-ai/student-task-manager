@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Task Manager - Login</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-card .card-body {
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Welcome Modal -->
+    <div class="modal fade"
+         id="welcomeModal"
+         tabindex="-1"
+         aria-labelledby="welcomeModalLabel"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div class="modal-header border-0">
+
+                    <h5 class="modal-title" id="welcomeModalLabel">
+                        Welcome to Student Task Manager
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body text-center">
+
+                    <img
+                        src="{{ url_for('static', filename='images/profile.jpeg') }}"
+                        alt="Profile picture"
+                        class="profile-img mb-3">
+
+                    <h3>HELLO...! 👋</h3>
+
+                    <p>
+                        Welcome to the Student Task Manager application!
+                        This platform allows you to efficiently manage
+                        student tasks, track attendance, and monitor
+                        assignment submissions.
+                    </p>
+
+                    <p>
+                        Use the navigation bar to access different
+                        sections of the application. You can add
+                        students, create tasks, mark attendance,
+                        and assign tasks to students.
+                    </p>
+
+                    <p>
+                        We hope you have a productive experience
+                        using the Student Task Manager!
+                    </p>
+
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-primary"
+                            data-bs-dismiss="modal">
+                        Get Started
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Login Page -->
+    <div class="container min-vh-100 d-flex align-items-center justify-content-center">
+
+        <div class="row justify-content-center w-100">
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card login-card">
+
+                    <div class="card-body">
+
+                        <h3 class="text-center mb-4">
+                            Student Task Manager
+                        </h3>
+
+                        <h4 class="mb-4 text-center">
+                            Login
+                        </h4>
+
+                        <!-- Error Message -->
+                        {% if error %}
+                            <div class="alert alert-danger">
+                                {{ error }}
+                            </div>
+                        {% endif %}
+
+                        <!-- Login Form -->
+                        <form method="POST">
+
+                            <!-- Username -->
+                            <div class="mb-3">
+
+                                <label for="username"
+                                       class="form-label">
+                                    Username
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="username"
+                                    name="username"
+                                    class="form-control"
+                                    placeholder="Enter username"
+                                    required>
+
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-3">
+
+                                <label for="password"
+                                       class="form-label">
+                                    Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Enter password"
+                                    required>
+
+                            </div>
+
+                            <!-- Login Button -->
+                            <button
+                                type="submit"
+                                class="btn btn-primary w-100">
+                                Login
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Welcome Modal JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const modalElement = document.getElementById('welcomeModal');
+
+            const modal = new bootstrap.Modal(modalElement);
+
+            modal.show();
+
+        });
+    </script>
+
+</body>
+</html>

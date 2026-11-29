@@ -1,0 +1,58 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-center mb-4">Add New Task</h2>
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Task Name</label>
+                <input type="text"
+                       name="task_name"
+                       class="form-control"
+                       placeholder="Enter task name"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Task Description</label>
+                <textarea name="task_description"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Enter task description"
+                          required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Due Date</label>
+                <input type="date"
+                       name="due_date"
+                       class="form-control"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Maximum Marks</label>
+                <input type="number"
+                       name="maximum_marks"
+                       class="form-control"
+                       placeholder="Enter maximum marks"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Add Task
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
