@@ -37,7 +37,7 @@ def login():
             session['full_name'] = user['full_name']
 
             # if user present in session redirect to Dashboard
-            return redirect(url_for('/'))
+            return redirect(url_for('home'))
         else:
             error_message = "Invalid username or password. Please try again."
             return render_template('login.html', error_message=error_message)
